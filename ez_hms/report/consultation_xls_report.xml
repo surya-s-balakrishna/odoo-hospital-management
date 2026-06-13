@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+     <record id="action_patient_xls_report" model="ir.actions.report">
+       <field name="name">Patient Card EXcel</field>
+       <field name="model">consultancy.details</field>
+       <field name="report_type">xlsx</field>
+       <field name="report_name">ez_hms.report_patient_card_xls</field>
+       <field name="report_file">report_patient_card_xls</field>
+
+       <field name="binding_model_id" ref="model_consultancy_details"/>
+   </record>
+</odoo>

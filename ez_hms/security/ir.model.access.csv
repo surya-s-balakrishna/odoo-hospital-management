@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_booking.details,access.booking.details,model_booking_details,,1,1,1,1
+
+access_patient.details,access.patient.details,model_patient_details,,1,1,1,1
+access_hospital.department,access.hospital.department,model_hospital_department,,1,1,1,1
+access_doctor.details,access.doctor.details,model_doctor_details,,1,1,1,1
+access_hospital.booking,access.hospital.booking,model_hospital_booking,,1,1,1,1
+access_consultancy.details,access.consultancy.details,model_consultancy_details,,1,1,1,1
+access_consultancy.patients,access.consultancy.patients,model_consultancy_patients,,1,1,1,1
+access_search.booking.wizard,access.search.booking.wizard,model_search_booking_wizard,,1,1,1,1
+access_search.period.wizard,access.search.period.wizard,model_search_period_wizard,,1,1,1,1
+
+access_medicine.details,access.medicine.details,model_medicine_details,,1,1,1,1
+
+
+

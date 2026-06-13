@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="view_search_booking_form" model="ir.ui.view">
+        <field name="name">search.booking.wizard.form</field>
+        <field name="model">search.booking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Search Appointment">
+                <group>
+                    <field name="patient_name_id"/>
+                </group>
+                <footer>
+                    <button name="action_search_booking" type="object" string="View"
+                            class="btn-primary"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_search_booking" model="ir.actions.act_window">
+        <field name="name">View Booking</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">search.booking.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_search_booking_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_hospital"
+              name="HMS"
+              sequence="20"/>
+
+
+    <menuitem id="menu_search_booking"
+              name="Search Booking"
+              parent="menu_hospital"
+              action="action_search_booking"
+              sequence="50" />
+
+
+
+</odoo>

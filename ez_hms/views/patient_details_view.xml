@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_patient_kanban" model="ir.ui.view">
+        <field name="name">patient.details.kanban</field>
+        <field name="model">patient.details</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="name"/>
+                <field name="address"/>
+                <field name="gender"/>
+                <field name="phone"/>
+                <field name="patient_image"/>
+
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click ">
+                            <div class="o_kanban_image d-none d-md-block">
+                                <field name="patient_image" widget="image" class="oe_avatar"/>
+                            </div>
+
+
+
+                            <div class="oe_kanban_details">
+                                <ul>
+
+                                    <li>
+                                        Name: <field name="name"/>
+                                    </li>
+                                    <li>
+                                        Address: <field name="address"/>
+                                    </li>
+                                    <li>
+                                        Gender: <field name="gender"/>
+                                    </li>
+                                    <li>
+                                        Phone: <field name='phone'/>
+                                    </li>
+                                </ul>
+                                <!--                            </div>-->
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="view_patient_details_tree" model="ir.ui.view">
+        <field name="name">patient.details.tree</field>
+        <field name="model">patient.details</field>
+        <field name="arch" type="xml">
+            <tree string="Test">
+
+                <field name="patient_id"/>
+                <field name="name"/>
+                <field name="address"/>
+                <field name="gender"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_patient_details_form" model="ir.ui.view">
+        <field name="name">patient.details.form</field>
+        <field name="model">patient.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_appointments" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <div class="o_stat_info">
+                                <field name="appoint_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Appointments</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <field name="patient_image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="name"/>
+                            <field name="address" nolabel="1"/>
+                            <field name="gender"/>
+                            <field name="email"/>
+                            <field name="phone" required="1"/>
+                            <field name="user_id"/>
+
+
+
+                        </group>
+
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+    <record id="action_patient_details" model="ir.actions.act_window">
+        <field name="name">Patient</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">patient.details</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+
+    <!--    <menuitem id="menu_hospitals_1"-->
+    <!--              name="Hospital"-->
+    <!--              sequence="20"/>-->
+
+
+    <menuitem id="menu_patients"
+              name="Patients"
+              parent="menu_hospital"
+              action="action_patient_details"
+              sequence="15"/>
+
+
+</odoo>
+
+<!--        <record id="hr_contract_inherit" model="ir.ui.view">-->
+<!--        <field name="name">hr contract inherit</field>-->
+<!--        <field name="model">hr.contract</field>-->
+<!--        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='structure_type_id']" position="after">-->
+<!--                    <field name="work_hour"/>-->
+
+<!--            </xpath>-->
+<!--            <xpath expr="//group[@name='salary_and_advantages']" position="after">-->
+
+<!--                <label for="gross_amount" invisible="1"/>-->
+<!--                <div class="o_row">-->
+<!--                    <field name="gross_amount" nolabel="1" invisible="1"/>-->
+
+
+<!--                </div>-->
+<!--                 <label for="net_amount" invisible="1"/>-->
+<!--                <div class="o_row">-->
+<!--                    <field name="net_amount" nolabel="1" invisible="1"/>-->
+
+
+<!--                </div>-->
+
+<!--            </xpath>-->
+
+<!--        </field>-->
+
+<!--        </record>-->

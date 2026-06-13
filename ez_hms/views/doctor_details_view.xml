@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_doctors_kanban" model="ir.ui.view">
+        <field name="name">doctor.details.kanban</field>
+        <field name="model">doctor.details</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="id"/>
+                <field name="doctor"/>
+                <field name="department_name_id"/>
+                <field name="fees"/>
+                <field name="doct_from"/>
+                <field name="doct_to"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <ul>
+                                    <li>
+                                        Name: <field name="doctor"/>
+                                    </li>
+                                    <li>
+                                        From: <field name="doct_from"/>
+                                    </li>
+                                    <li>
+                                        To: <field name="doct_to"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_doctor_details_tree" model="ir.ui.view">
+        <field name="name">doctor.details.tree</field>
+        <field name="model">doctor.details</field>
+        <field name="arch" type="xml">
+            <tree string="Test">
+
+                <field name="doctor"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_doctor_details_form" model="ir.ui.view">
+        <field name="name">doctor.details.form</field>
+        <field name="model">doctor.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_consultation" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <div class="o_stat_info">
+                                <field name="appoint_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Consultation</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="doctor"/>
+                             <field name="department_name_id"/>
+                            <field name="currency_id"/>
+                            <field name="fees"/>
+                            <field name="doct_from"/>
+                            <field name="doct_to"/>
+
+
+
+                        </group>
+
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_doctor_details" model="ir.actions.act_window">
+        <field name="name">Doctor</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">doctor.details</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+
+
+
+    <menuitem id="menu_doctor"
+              name="Doctor"
+              parent="menu_department_root"
+              action="action_doctor_details"
+              sequence="20"/>
+
+
+</odoo>

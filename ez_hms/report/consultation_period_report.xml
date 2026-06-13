@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_consultancy_period" model="ir.actions.report">
+        <field name="name">Patient Details</field>
+        <field name="model">consultancy.details</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ez_hms.report_consultation_details</field>
+        <field name="report_file">report_consultation_details</field>
+
+        <field name="binding_model_id" ref="model_consultancy_details"/>
+    </record>
+
+    <template id="report_consultation_details">
+
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+
+                <h2 style="margin-left:350px">Patient Report </h2>
+                <div class="page">
+                    <div class="oe_structure"/>
+
+                    <table border="1" style="width:100%;" name="consultation">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Patient Id
+                                </th>
+                                <th>
+                                    Patient Name
+                                </th>
+                                <th>
+                                    Patient Address
+                                </th>
+                                <th>
+                                    Date
+                                </th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="docs" t-as="o">
+                            <tr style="font-weight:bold;">
+                                <td>
+                                    <span t-field="o.id"/>
+                                </td>
+                                <td>
+
+                                    <span t-field="o.patient_id"/>
+                                </td>
+                                <td>
+
+                                    <span t-field="o.home_address"/>
+                                </td>
+                                <td>
+                                    <span t-field="o.date"/>
+                                </td>
+                            </tr>
+                        </t>
+
+
+
+                        <t t-if="appointments">
+                            <t t-set="appointment_count" t-value="0"/>
+                            <t t-foreach="appointments" t-as="o">
+                                <t t-set="appointment_count" t-value="appointment_count + 1"/>
+                                <tr style="font-weight:bold;">
+                                    <td>
+                                        <t t-esc="o['id']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="o['patient_name']"/>
+
+                                    </td>
+                                    <td>
+                                        <t t-esc="o['address']"/>
+
+                                    </td>
+                                    <td>
+                                        <t t-esc="o['date']"/>
+
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                        <tr>
+                            <td rowspan="2">
+                                <strong>Total Appointments</strong>
+                            </td>
+                            <td>
+                                <t t-esc="appointment_count"/>
+                            </td>
+                        </tr>
+                    </table>
+
+
+
+
+
+                </div>
+
+            </t>
+
+        </t>
+    </template>
+</odoo>

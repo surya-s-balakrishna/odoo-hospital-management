@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="view_search_period_form" model="ir.ui.view">
+        <field name="name">search.period.wizard.form</field>
+        <field name="model">search.period.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Search Consultation">
+                <group>
+                    <field name="from_time"/>
+                    <field name="to_time"/>
+                </group>
+                <footer>
+                    <button name="action_search_period" type="object" string="View"
+                            class="btn-primary"/>
+
+                    <button name="action_search_print" type="object" string="Print"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_search_period" model="ir.actions.act_window">
+        <field name="name">View Consultation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">search.period.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_search_period_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!--    <menuitem id="menu_hospital"-->
+    <!--              name="HMS"-->
+    <!--              sequence="20"/>-->
+
+
+    <menuitem id="menu_search_period"
+              name="Reporting"
+              parent="menu_hospital"
+              action="action_search_booking"
+              sequence="80" />
+
+    <menuitem id="menu_search"
+              name="Consultation Report"
+              parent="menu_search_period"
+              action="action_search_period"
+              sequence="10" />
+
+
+
+</odoo>

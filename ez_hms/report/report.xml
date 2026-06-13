@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_hospital_booking" model="ir.actions.report">
+        <field name="name">Patient Card</field>
+        <field name="model">booking.details</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ez_hms.report_patients_details</field>
+        <field name="report_file">report_patients_details</field>
+
+        <field name="binding_model_id" ref="model_booking_details"/>
+    </record>
+
+    <template id="report_patients_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div>
+                        <h2 style="margin-left:350px">Patient Report </h2>
+                    </div>
+                    <div class="page">
+                        <p>Patient Id    :    <span t-field="o.booking_id"/></p>
+                        <p>Patient Name    :    <span t-field="o.patient_name_id"/></p>
+                        <p>Department    :    <span t-field="o.department_name_ids"/></p>
+                        <p>valid From    :    <span t-field="o.date"/></p>
+                        <p>valid To    :    <span t-field="o.end_date"/></p>
+
+                    </div>
+                    <div>
+                         <table style="width:155pt; height:85pt">
+                             <tr><td><img alt="barcode"  t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.booking_id, 600, 120)" style="max-height:50pt;max-width:100%;" align="center"/></td></tr>
+                         </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

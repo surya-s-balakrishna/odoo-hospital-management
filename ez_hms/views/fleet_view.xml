@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_driver_inherit" model="ir.ui.view">
+        <field name="name">fleet vehicle inherit</field>
+        <!--ref get from model in on developer tool in odoo-->
+        <field name="model">fleet.vehicle</field>
+        <!--ref get from external id in on developer tool in odoo-->
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="date_of_birth"/>
+                <field name="age"/>
+
+            </xpath>
+        </field>
+
+    </record>
+</odoo>
